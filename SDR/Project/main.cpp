@@ -9,9 +9,9 @@ using namespace std;
 
 const unsigned short MAX_TEAMS=16;
 const unsigned short MAX_PLAYERS=26;
-const unsigned short MAX_TEAM_NAME_SIZE=50;
-const unsigned short MAX_CITY_NAME_SIZE=50;
-const unsigned short MAX_FILE_NAME_SIZE=100;
+const unsigned short MAX_TEAM_NAME_SIZE=51;
+const unsigned short MAX_CITY_NAME_SIZE=51;
+const unsigned short MAX_FILE_NAME_SIZE=101;
 const unsigned short MAX_MAIN_MENU_OPTIONS=11;
 const unsigned short MAX_SUBMENU_OPTIONS=2;
 
@@ -245,6 +245,7 @@ void handleMenuChoice(Championship &champ,unsigned short choice) {
         case MENU_EXIT:
             saveToBinaryFile(champ);
             cout << "Changes saved automatically." << endl;
+            waitForInput();
             cout << "Exiting system..." << endl;
             break;
     }
@@ -425,7 +426,7 @@ void addTeams(Championship &champ) {
         validateUnsignedShort(team.tournamentWins, 0, 500);
         champ.teams[champ.count]= team;
         champ.count++;
-        cout <<string(90, '-') << "\n";
+        cout <<string(55, '-') << "\n";
     }
 }
 
@@ -444,7 +445,7 @@ void printTeams(Team teams[], unsigned short count) {
         cout << "| " << left << setw(2) << setfill(' ') << (i + 1) << setfill(' ')
                 << "| " << setw(4) << teams[i].regNum << "| " << setw(findMaxNameLength(teams,count)+1) << teams[i].name
                 << "| " << setw(findMaxCityLength(teams,count)+1) << teams[i].city << "| " << setw(6) << teams[i].foundingYear
-                << "| " << setw(7) << teams[i].playerCount << "| " << setw(3)<<teams[i].tournamentWins << " |\n";
+                << "| " << setw(7) << teams[i].playerCount << "| " << setw(3)<<teams[i].tournamentWins << "  |\n";
     }
     cout << string(95, '-') << "\n";
 }
